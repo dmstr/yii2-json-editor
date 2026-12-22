@@ -33,7 +33,9 @@
 
   // the editor whose button opened the modal, it receives the next selection
   var activeEditor = null;
-  var bridgeListening = false;
+  // the bridge element the change listener is attached to; compared by element
+  // instead of a flag, so a bridge replaced by a pjax reload gets a listener too
+  var listenedBridge = null;
 
   var findBridge = function () {
     return document.querySelector(BRIDGE_SELECTOR);
@@ -53,8 +55,8 @@
   };
 
   var listenOnBridge = function (bridge) {
-    if (bridgeListening) return;
-    bridgeListening = true;
+    if (listenedBridge === bridge) return;
+    listenedBridge = bridge;
 
     bridge.addEventListener('change', function () {
       var editor = activeEditor;
@@ -71,9 +73,12 @@
     });
 
     // closing the modal without a selection must not hand the next one to a stale editor
-    $(document).on('hidden.bs.modal', '#' + bridge.dataset.modalId, function () {
-      activeEditor = null;
-    });
+    // namespaced and rebound, so a replaced bridge does not stack handlers
+    $(document)
+      .off('hidden.bs.modal.flysystemOpener')
+      .on('hidden.bs.modal.flysystemOpener', '#' + bridge.dataset.modalId, function () {
+        activeEditor = null;
+      });
   };
 
   if (JSONEditor.defaults.languages.en) {

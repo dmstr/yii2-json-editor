@@ -327,6 +327,13 @@ class JsonEditorWidget extends BaseWidget
      * Recursively apply HtmlPurifier to all string values in an array/scalar.
      * Allows common safe HTML produced by the WYSIWYG editors (CKEditor, Jodit, Sceditor).
      *
+     * Strings without `<` are returned unchanged: they cannot contain markup, so
+     * there is nothing to purify, but HTMLPurifier would still entity-encode them
+     * (`a&b` → `a&amp;b`). DOMPurify on the client takes the same shortcut and
+     * keeps such strings as they are, so the encoded value would end up in the
+     * stored JSON on the next save and be escaped a second time on output, which
+     * breaks query strings in plain URL fields and shows `&amp;` in titles.
+     *
      * @param mixed $data
      * @return mixed
      */
@@ -336,6 +343,9 @@ class JsonEditorWidget extends BaseWidget
             return $data;
         }
         if (is_string($data)) {
+            if (strpos($data, '<') === false) {
+                return $data;
+            }
             return HtmlPurifier::process($data, $this->purifyOptions);
         }
         if (is_array($data)) {

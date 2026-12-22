@@ -1,3 +1,4 @@
+<!-- file generated with AI assistance: Claude Opus 5.5 - [2026-12-18 07:41:21 UTC] -->
 # yii2-json-editor
 
 Yii2 wrapper for "[json-editor/json-editor](https://github.com/json-editor/json-editor)" (fork of "[jdorn/json-editor](https://github.com/jdorn/json-editor)").
@@ -118,6 +119,49 @@ $form->field($model, 'example_field')->widget(JsonEditorWidget::class, [
 When `jwt` is set, the editor sends `Authorization: Bearer <jwt>` on the
 `search` request; otherwise it relies on the session cookie. The `stream`
 endpoint (thumbnail previews) always uses plain image `src` URLs.
+
+#### File manager modal instead of the search (`picker: opener`)
+
+A `flysystem-rest` field can open the file manager of
+[`eluhr/yii2-flysystem-widgets`](https://git.hrzg.de/e.luhr/yii2-flysystem-widgets)
+in a modal instead of the selectize search: browsing folders, uploading and
+selecting by double click, like the `FileManagerInputOpenerWidget` does for
+plain form fields. The stored value stays the full path of the file, so the
+two pickers can be switched without touching existing content.
+
+The opener is off by default and switched on via `picker`, for all fields of
+an editor or per field in the schema:
+
+```php
+'flysystemRestConfig' => [
+    'picker' => 'opener', // 'select' (default) keeps the selectize search
+],
+```
+
+```php
+'file' => [
+    'type' => 'string',
+    'format' => 'flysystem-rest',
+    'picker' => 'select', // this field keeps the search
+],
+```
+
+The modal itself is not rendered by this package, because it needs the file
+manager and a Bearer token for its API. The page has to contain it once,
+connected to the editors by a hidden input:
+
+```html
+<input type="hidden" data-flysystem-opener-bridge data-modal-id="fm-modal">
+<div class="modal" id="fm-modal"><!-- file manager, targetInputId = the input above --></div>
+```
+
+`eluhr/yii2-flysystem-widgets` renders exactly this with its
+`JsonEditorFileManagerBridge` widget. Without a bridge on the page the fields
+fall back to the selectize search and the browser console says why.
+
+The button labels are the translation keys `flysystem_opener_select` and
+`flysystem_opener_clear` (category `json-editor`, source texts `Select file`
+and `Remove file`).
 
 ## Plugin Bundles
 

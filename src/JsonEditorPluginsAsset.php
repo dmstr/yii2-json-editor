@@ -1,4 +1,5 @@
 <?php
+// file generated with AI assistance: Claude Opus 5.5 - [2026-12-18 07:41:08 UTC]
 /**
  * @link http://www.diemeisterei.de/
  * @copyright Copyright (c) 2018 diemeisterei GmbH, Stuttgart
@@ -24,6 +25,8 @@ class JsonEditorPluginsAsset extends AssetBundle
         'editors/filefly.js',
         'editors/flysystem.js',
         'editors/flysystem-rest.js',
+        // after flysystem-rest.js: its resolver has to run before the flysystem-rest one
+        'editors/flysystem-opener.js',
         'editors/ckeditor.js',
         'editors/ckplugins/divarea.js',
     ];

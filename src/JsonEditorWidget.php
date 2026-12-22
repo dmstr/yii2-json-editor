@@ -139,6 +139,10 @@ class JsonEditorWidget extends BaseWidget
      *  - jwt:             bearer token for the (JWT protected) search request
      *  - storageId:       optional storage id filter
      *  - imageExtensions: array of extensions that get a thumbnail preview
+     *  - picker:          'select' (default) for the selectize search, 'opener' for the
+     *                     file manager modal (src/assets/editors/flysystem-opener.js), which
+     *                     needs a file manager bridge on the page; a schema property
+     *                     `picker` overrides it per field
      *
      * Registering the plugin asset ($registerPluginAsset) is required for the
      * editor to be available.
@@ -521,6 +525,8 @@ class JsonEditorWidget extends BaseWidget
             'error_uniqueItems' => \Yii::t('json-editor', 'Array must have unique items', [], $this->language),
             'flatpickr_clear_button' => \Yii::t('json-editor', 'Clear', [], $this->language),
             'flatpickr_toggle_button' => \Yii::t('json-editor', 'Toggle', [], $this->language),
+            'flysystem_opener_select' => \Yii::t('json-editor', 'Select file', [], $this->language),
+            'flysystem_opener_clear' => \Yii::t('json-editor', 'Remove file', [], $this->language),
         ];
 
         return Json::encode($labels);

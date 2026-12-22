@@ -1,4 +1,4 @@
-// file generated with AI assistance: Claude Code - 2026-12-18 07:40:00 UTC
+// file generated with AI assistance: Claude Opus 5.5 - [2026-12-18 07:40:00 UTC]
 //
 // File picker for the format "flysystem-rest" that opens the file manager of
 // "eluhr/yii2-flysystem-widgets" in a modal instead of the selectize search of

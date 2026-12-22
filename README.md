@@ -1,4 +1,4 @@
-<!-- file generated with AI assistance: Claude Code - 2026-12-18 07:41:21 UTC -->
+<!-- file generated with AI assistance: Claude Opus 5.5 - [2026-12-18 07:41:21 UTC] -->
 # yii2-json-editor
 
 Yii2 wrapper for "[json-editor/json-editor](https://github.com/json-editor/json-editor)" (fork of "[jdorn/json-editor](https://github.com/jdorn/json-editor)").

@@ -1,5 +1,5 @@
 <?php
-// file generated with AI assistance: Claude Code - 2026-12-18 07:41:08 UTC
+// file generated with AI assistance: Claude Opus 5.5 - [2026-12-18 07:41:08 UTC]
 /**
  * @link http://www.diemeisterei.de/
  * @copyright Copyright (c) 2018 diemeisterei GmbH, Stuttgart

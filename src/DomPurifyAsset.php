@@ -33,7 +33,7 @@ class DomPurifyAsset extends AssetBundle
     public $sourcePath = '@npm/dompurify/dist';
 
     /**
-     * @var array the UMD build, which assigns `window.DOMPurify`
+     * @var string[] the UMD build, which assigns `window.DOMPurify`
      */
     public $js = [
         'purify.min.js',

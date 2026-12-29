@@ -203,7 +203,7 @@ class JsonEditorWidget extends BaseWidget
      */
     public function init()
     {
-        if ($this->name === null && !$this->hasModel() && $this->selector === null) {
+        if ($this->name === null && !$this->hasModel()) {
             throw new InvalidConfigException("Either 'name', or 'model' and 'attribute' properties must be specified.");
         }
 

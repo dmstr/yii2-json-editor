@@ -1,0 +1,35 @@
+includes:
+    - vendor/mspirkov/yii2-phpstan/extension.neon
+
+parameters:
+    level: 5
+    paths:
+        - src
+    bootstrapFiles:
+        - vendor/yiisoft/yii2/Yii.php
+    mspirkovYii2:
+        enableAllRules: false
+        enableValidationRules: true
+        applicationConfigs:
+            -
+                paths:
+                    - src
+                files:
+                    - tools/phpstan/config.php
+        yiiAppTypes:
+            -
+                paths:
+                    - src
+                type: yii\web\Application<yii\web\IdentityInterface>
+                nullable: false
+        aliases:
+            '@npm': vendor/npm-asset
+            '@bower': vendor/bower-asset
+            '@vendor': vendor
+            '@dmstr/jsoneditor': src
+    ignoreErrors:
+        # TODO: fix the types in pheme/yii2-settings: the PHPDoc of Settings::getOrSet() declares
+        # $section and $type as null, although both accept strings. Remove this once it is released.
+        -
+            message: '#^Parameter \#[34] \$(section|type) of method pheme\\settings\\components\\Settings\:\:getOrSet\(\) expects null, string given\.$#'
+            identifier: argument.type
